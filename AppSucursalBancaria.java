@@ -192,13 +192,23 @@ public class AppSucursalBancaria {
     static void ingresar() {
         System.out.println("Indica la cantidad a ingresar");
         int cantidad = Integer.parseInt(entrada.nextLine());        
-        cuentaActiva.ingreso(cantidad);
+        try {
+            cuentaActiva.ingreso(cantidad);
+        } catch (IngresoNoValidoException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     static void retirar() {
         System.out.println("Indica la cantidad a retirar");
         int cantidad = Integer.parseInt(entrada.nextLine());          
-        cuentaActiva.retiro(cantidad);
+        try {
+            cuentaActiva.retiro(cantidad);
+        } catch (RetiroNoValidoException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     static void menuPrincipal() {
